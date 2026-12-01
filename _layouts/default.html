@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  {%- assign edge_page = site.pages | where: "url", "/edge/" | first -%}
+  {%- assign chrome_page = site.pages | where: "url", "/chrome/" | first %}
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/icon.svg' | relative_url }}" alt="" width="28" height="28">MindTabs</a>
+    {%- if edge_page or chrome_page %}
+    <nav aria-label="Privacy policies">
+      {%- if edge_page %}
+      <a href="{{ '/edge/' | relative_url }}"{% if page.url == '/edge/' %} aria-current="page"{% endif %}>Edge policy</a>
+      {%- endif %}
+      {%- if chrome_page %}
+      <a href="{{ '/chrome/' | relative_url }}"{% if page.url == '/chrome/' %} aria-current="page"{% endif %}>Chrome policy</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+  </header>
+  <main id="content">
+{{ content }}
+  </main>
+  <footer class="site-footer">
+    <p>MindTabs keeps everything it records in your browser, on your device. It has no server and sends nothing anywhere.</p>
+  </footer>
+</body>
+</html>
